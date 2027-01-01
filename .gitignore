@@ -1,0 +1,8 @@
+/dist/
+/build/
+*.bin
+*.elf
+*.axf
+*.map
+__pycache__/
+.DS_Store

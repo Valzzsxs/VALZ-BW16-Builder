@@ -1,0 +1,4 @@
+# Opsional. Satu nama library Arduino Library Manager per baris.
+# Hapus tanda pagar di awal baris untuk memasang library.
+# Adafruit GFX Library
+# ArduinoJson@7.3.1
