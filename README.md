@@ -16,10 +16,13 @@ Ubah sketch Arduino menjadi firmware `.bin` untuk **Ai-Thinker BW16 (RTL8720DN)*
 | Yang kamu unggah | Hasil |
 | --- | --- |
 | `ino/Jam.ino` | `Jam.bin` |
+| `ino/Jam.ino`, `ino/Layar.h`, `ino/Layar.cpp` | `Jam.bin` |
 | `ino/Jam.ino` dan `ino/Timer.ino` | `Jam.bin` dan `Timer.bin` |
 | `ino/Layar/Layar.ino`, `ino/Layar/Config.h`, `ino/Layar/Menu.cpp` | `Layar.bin` |
 
-Setiap file `.ino` langsung di `ino/` adalah proyek terpisah. Untuk proyek dengan beberapa tab `.ino` atau berkas pendamping, pakai subfolder dengan nama yang sama seperti sketch utama. Gunakan nama unik tanpa spasi, misalnya `Jam_Digital`.
+Kamu bisa menaruh `Jam.ino`, `Layar.h`, dan `Layar.cpp` langsung di `ino/`. Gunakan `#include "Layar.h"` di `Jam.ino` dan `Layar.cpp`. Arduino akan mengompilasi `Layar.cpp` bersama sketch.
+
+Setiap `.ino` langsung di `ino/` menghasilkan BIN sendiri. Semua sketch di tingkat ini memakai file pendamping yang sama. Untuk memisahkan file antarproyek atau menggabungkan beberapa tab `.ino`, pakai subfolder dengan nama yang sama seperti sketch utama. Gunakan nama unik tanpa spasi, misalnya `Jam_Digital`.
 
 Selama `ino/` belum berisi sketch, workflow menguji [HelloBW16](examples/HelloBW16/HelloBW16.ino). Contoh ini mengirim `Halo dari BW16!` melalui Serial pada 115200 baud setiap detik. Setelah kamu mengunggah sketch, contoh ini tidak ikut dibangun.
 

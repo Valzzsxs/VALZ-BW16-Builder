@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 FQBN = "realtek:AmebaD:Ai-Thinker_BW16"
 IMAGE = "km0_km4_image2.bin"
+COMPANION_SUFFIXES = {".h", ".hpp", ".hh", ".c", ".cpp", ".S"}
 
 
 def sketches():
@@ -44,9 +45,13 @@ def compile_one(name, source, output):
         work = Path(tmp)
         sketch = source
         if source.is_file():
-            sketch = work / name
-            sketch.mkdir()
+            sketch = work / "sketches" / name
+            sketch.mkdir(parents=True)
             shutil.copyfile(source, sketch / source.name)
+            # Share sibling source files, but keep each loose .ino independent.
+            for companion in source.parent.iterdir():
+                if companion.suffix in COMPANION_SUFFIXES and companion.is_file():
+                    shutil.copyfile(companion, sketch / companion.name)
         build = work / "build"
         command = ["arduino-cli", "compile", "--fqbn", FQBN, "--jobs", "2",
                    "--build-path", str(build), "--libraries", str(ROOT / "libraries"), str(sketch)]
