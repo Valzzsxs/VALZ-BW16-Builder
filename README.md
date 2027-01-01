@@ -5,11 +5,11 @@ Ubah sketch Arduino menjadi firmware `.bin` untuk **Ai-Thinker BW16 (RTL8720DN)*
 ## Cara pakai
 
 1. Buka folder [ino/](ino/), pilih **Add file → Upload files**, lalu unggah file seperti `Jam.ino`.
-2. Pilih **Commit changes**. GitHub otomatis menjalankan **Build BW16**.
-3. Buka **Actions → Build BW16** dan pilih proses terbaru. Setelah centang hijau muncul, klik **Unduh BW16-BIN.zip** di ringkasan atau **BW16-BIN** di bagian **Artifacts**.
-4. Ekstrak ZIP. Untuk `Jam.ino`, gunakan `Jam.bin`. File `SHA256SUMS.txt` berisi checksum setiap BIN.
-
-Untuk menjalankan ulang, buka **Actions → Build BW16 → Run workflow**. Isikan `Jam` atau `Jam.ino` untuk satu sketch. Kosongkan untuk semua. Artefak disimpan selama 30 hari.
+2. Pilih **Commit changes**. Upload dan commit hanya menyimpan kode. Build dimulai saat kamu menjalankannya secara manual.
+3. Buka [Actions → Build BW16](https://github.com/Valzzsxs/VALZ-BW16-Builder/actions/workflows/build-bw16.yml), lalu klik **Run workflow**. Pilih branch tempat kamu mengunggah kode, biasanya `main`.
+4. Isi nama sketch dengan `Jam` atau `Jam.ino` untuk satu proyek. Kosongkan untuk semua proyek. Klik tombol hijau **Run workflow**.
+5. Buka proses yang baru kamu jalankan. Setelah centang hijau muncul, klik **Unduh BW16-BIN.zip** di ringkasan atau **BW16-BIN** di bagian **Artifacts**.
+6. Ekstrak ZIP. Untuk `Jam.ino`, gunakan `Jam.bin`. File `SHA256SUMS.txt` berisi checksum setiap BIN. Hasil build disimpan selama 30 hari.
 
 ## Susunan file
 

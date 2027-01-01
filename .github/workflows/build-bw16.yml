@@ -1,14 +1,6 @@
 name: Build BW16
 
 on:
-  push:
-    paths:
-      - 'ino/**'
-      - 'examples/**'
-      - 'libraries/**'
-      - 'libraries.txt'
-      - 'scripts/**'
-      - '.github/workflows/build-bw16.yml'
   workflow_dispatch:
     inputs:
       sketch:
